@@ -5,6 +5,7 @@
 	"scripts": {
 		"dev": "vite dev",
 		"build": "vite build",
+		"deploy:mfadt": "BASE_PATH=/darkdata/2024 vite build && rsync -a --delete build/ ../2024/",
 		"preview": "vite preview"
 	},
 	"devDependencies": {

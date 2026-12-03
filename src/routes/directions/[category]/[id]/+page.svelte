@@ -1,6 +1,7 @@
 <script>
     import {onMount} from 'svelte'; 
     import { goto } from '$app/navigation';
+    import { base } from '$app/paths';
     export let data;
 
     let articles = data.articles; 
@@ -31,7 +32,7 @@
 			const nextArticle = categoryData.articles[nextIndex];
 
 			// Use goto to navigate to the new article
-			goto(`/directions/${categoryData.id}/${nextArticle.slug}`).then(() => {
+			goto(`${base}/directions/${categoryData.id}/${nextArticle.slug}/`).then(() => {
 				// After navigation, apply swish-in animation
 				animationClass = 'swish-enter';
 
@@ -57,7 +58,7 @@
 			const prevArticle = categoryData.articles[prevIndex];
 
 			// Use goto to navigate to the new article
-			goto(`/directions/${categoryData.id}/${prevArticle.slug}`).then(() => {
+			goto(`${base}/directions/${categoryData.id}/${prevArticle.slug}/`).then(() => {
 				// After navigation, apply swish-in animation
 				animationClass = 'swish-enter';
 
@@ -91,13 +92,13 @@
 	<div class={`article-body ${animationClass}`}>
 		{#if currentArticleData.content.images && currentArticleData.content.images.length > 0}
 			{#each currentArticleData.content.images as image}
-				<img class="article-img" src={image.url} alt={image.description || 'Article Image'} />
+				<img class="article-img" src="{base}{image.url}" alt={image.description || 'Article Image'} />
 			{/each}
 		{/if}
 		{#if currentArticleData.subtitle}
 			<h3>{@html currentArticleData.subtitle}</h3>
 		{/if}
-		<p>{@html currentArticleData.content.body}</p>
+		<p>{@html currentArticleData.content.body.replaceAll('src="/', `src="${base}/`)}</p>
 
 		{#if currentArticleData.content["works-cited"] &&  currentArticleData.content["works-cited"].length > 0}
 			<ol>

@@ -36,3 +36,16 @@ npm run build
 You can preview the production build with `npm run preview`.
 
 > To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+
+## Deploying to mfadt.parsons.edu/darkdata/2024
+
+The site is fully prerendered (`@sveltejs/adapter-static`) and served by Apache
+as plain files. On the mfadt server (CentOS 7, glibc 2.17) the stock nvm Node
+builds do not run; use the glibc-2.17 build installed at
+`~/.local/opt/node22-glibc217`:
+
+```bash
+export PATH=$HOME/.local/opt/node22-glibc217/bin:$PATH
+npm ci
+npm run deploy:mfadt   # builds with BASE_PATH=/darkdata/2024 and syncs build/ to ../2024/
+```

@@ -1,3 +1,12 @@
+import { error } from "@sveltejs/kit";
+import articlesData from "$lib/content/articles.json";
+
+export function entries() {
+  return Object.values(articlesData.zine.categories).flatMap((category) =>
+    category.articles.map((article) => ({ category: category.id, id: article.slug }))
+  );
+}
+
 export async function load({ params, parent }) {
   // Access parent data from the layout
   const parentData = await parent();

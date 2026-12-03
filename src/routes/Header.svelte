@@ -1,5 +1,6 @@
 <script>
 	import { page } from '$app/stores';
+	import { base } from '$app/paths';
 	export let data; 
 	let activeNavId = ''; // Variable to store the active item's id
 	const categories = Object.values(data.articles.zine.categories);
@@ -15,10 +16,10 @@
 	<div id="banner" 
 		class:active={activeNavId === ''}
 		on:click={() => handleNavClick('')}> 
-		<a href="/">
+		<a href="{base}/">
 		<div class="title grain-filter">	
 			<div id="title-pt-1">DARK</div>
-			<div id="title-icon"><img id="header-image" src="/Favicon_Large.png" alt="Dark Data Icon" /></div>
+			<div id="title-icon"><img id="header-image" src="{base}/Favicon_Large.png" alt="Dark Data Icon" /></div>
 			<div id="title-pt-2">DATA</div>
 		</div>
 		</a>
@@ -41,7 +42,7 @@
 					aria-current={$page.url.pathname.includes('/directions') ? 'page' : undefined}
 					class:active={activeNavId === `nav-${category.id}`}
 					on:click={() => handleNavClick(`nav-${category.id}`)}>
-					<a href="/directions/{category.id}/{category.articles[0].id}">{category["section-title"]}</a>
+					<a href="{base}/directions/{category.id}/{category.articles[0].id}/">{category["section-title"]}</a>
 				</li>
 			{/each}
 		</ul>
